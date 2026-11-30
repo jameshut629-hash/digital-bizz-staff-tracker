@@ -34,7 +34,7 @@ jobs:
         run: flutter pub get
         working-directory: project/staff-tracker-flutter
       - name: Windows EXE banayen
-        run: flutter build windows --release
+        run: flutter build windows --release --split-debug-info=build/debug-info
         working-directory: project/staff-tracker-flutter
       - name: VC++ DLLs app folder mein copy karein
         run: |
