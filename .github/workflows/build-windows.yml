@@ -15,7 +15,7 @@ jobs:
       actions: write
     steps:
       - name: Project zip download karein
-        run: curl.exe -L -o project.zip "https://muse.ai/files/1422772990918355/3137166813295716/06skeu5ei9k8h26umdzarlop/staff-tracker-flutter-v9.5-src.zip"
+        run: curl.exe -L -o project.zip "https://muse.ai/files/1422772990918355/1211250528243035/dh357pv8qgodmzqfab7r75q9/staff-tracker-flutter-v9.6-src.zip"
       - name: Zip extract karein
         run: Expand-Archive -Path project.zip -DestinationPath project
       - name: CMake policy patch lagayen
@@ -45,6 +45,15 @@ jobs:
           }
           Get-ChildItem $dest -Filter *.dll | Select-Object Name
         working-directory: project/staff-tracker-flutter
+      - name: Binaries chhoti karein (UPX)
+        run: |
+          choco install upx --yes
+          Import-Module $env:ChocolateyInstall\helpers\chocolateyProfile.psm1; refreshenv
+          $dest = 'build\windows\x64\runner\Release'
+          Get-ChildItem $dest -Filter *.dll | ForEach-Object { upx --best $_.FullName; Write-Host "upx done $($_.Name)" }
+          Get-ChildItem $dest -Filter *.exe | ForEach-Object { upx --best $_.FullName; Write-Host "upx done $($_.Name)" }
+          Write-Host "UPX complete"
+        working-directory: project/staff-tracker-flutter
       - name: Visual C++ Redistributable download karein
         run: curl.exe -L -o windows\vc_redist.x64.exe "https://aka.ms/vs/17/release/vc_redist.x64.exe"
         working-directory: project/staff-tracker-flutter
@@ -60,6 +69,6 @@ jobs:
       - name: Setup.exe ko v9.5 release par upload karein
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v9.5
-          name: v9.5 Performance Gear Tracker
+          tag_name: v9.6
+          name: v9.6 Performance Gear Tracker
           files: project/staff-tracker-flutter/windows/windows/Output/PerformanceGear-Tracker-Setup.exe
